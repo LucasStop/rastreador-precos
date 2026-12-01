@@ -62,15 +62,80 @@ labels: fundacao, design
 pai: fundacao
 depende: design
 
-Um protótipo por tela do inventário em `design/telas.md`, usando os tokens do `DESIGN.md`. Tela só vira issue de implementação depois de aprovada.
+Um protótipo por tela do inventário em `design/telas.md` (lista de produtos com último preço, cadastro de URL e preço-alvo, detalhe com gráfico de histórico), cobrindo estados padrão, vazio, carregando e erro para iPhone e Mac, usando os tokens do `DESIGN.md`. Tela só vira issue de implementação depois de aprovada.
 
 Aceite: toda tela do MVP com protótipo e data de aprovação em `design/telas.md`.
 
+## chore(app): esqueleto XcodeGen para iOS e macOS
+id: scaffold
+labels: fundacao
+pai: fundacao
+depende: ci, testing, architecture
 
-## US-01: <PREENCHER título da história>
+Criar `project.yml` (XcodeGen) com targets iOS 17+ e macOS 14+, targets de testes unitários e de UI, configuração do SwiftLint e carregamento de segredos fora do git (`.xcconfig.example` / Keychain).
+
+Aceite: `xcodegen generate`, `swiftlint --strict` e `xcodebuild test` passam no CI sem segredos commitados.
+
+## feat(data): cliente Supabase e modelos validados pelo contrato
+id: supabase-client
+labels: fundacao
+pai: fundacao
+depende: scaffold
+
+Implementar o cliente de leitura e escrita do Supabase atrás de protocolo (para troca por fake nos testes), seguindo o contrato definido em `../rastreador-coletor/docs/DATA.md` e `../rastreador-coletor/docs/API.md`. Incluir validação de DTOs nas bordas e testes de contrato com fixtures JSON.
+
+Aceite: cliente lista produtos com último preço, busca histórico por produto e cadastra novo produto contra stubs/fixtures; todos os testes de contrato passam no CI sem acessar o Supabase real.
+
+## US-01: Cadastrar produto com URL e preço-alvo
 id: us-01
 labels: feature
 pai: mvp
-depende: ci, testing, architecture, telas, api
+depende: telas, supabase-client
 
-<PREENCHER: copiar a história e o critério de aceite do PRD. Uma issue por história; ajustar `depende:` (outras histórias ou só o que ela precisa).>
+Como usuário, quero cadastrar um produto informando a URL e o preço-alvo, para que o coletor passe a acompanhar o preço e me avise quando cair abaixo do alvo.
+
+Critério de aceite (dado / quando / então): Dado uma URL válida e um preço-alvo positivo, quando o usuário envia o formulário de cadastro, então o produto é gravado no Supabase e passa a aparecer na lista; dado URL ou preço inválido, então o app exibe erro acionável sem enviar a requisição.
+
+Aceite: tela implementada conforme protótipo aprovado em `design/telas.md`, testes unitários da ViewModel + UI test verdes no CI e fluxo validado manualmente em iPhone físico e Mac.
+
+## US-02: Listar produtos monitorados com último preço
+id: us-02
+labels: feature
+pai: mvp
+depende: telas, supabase-client
+
+Como usuário, quero ver a lista de produtos cadastrados com o último preço coletado e o preço-alvo, para acompanhar rapidamente quais itens atingiram o valor desejado.
+
+Critério de aceite (dado / quando / então): Dado produtos cadastrados no Supabase, quando o usuário abre a tela principal, então vê cada produto com último preço, preço-alvo e indicação clara quando o preço está abaixo do alvo; sem produtos exibe estado vazio com atalho para cadastrar; em falha de rede exibe estado de erro com opção de tentar novamente.
+
+Aceite: tela implementada conforme protótipo aprovado em `design/telas.md`, cobrindo estados padrão, vazio, carregando e erro, com testes automatizados verdes no CI e validação manual em iPhone físico e Mac.
+
+## US-03: Visualizar gráfico de histórico de preços do produto
+id: us-03
+labels: feature
+pai: mvp
+depende: us-02
+
+Como usuário, quero abrir um produto e ver o gráfico do seu histórico de preços, para entender a evolução do valor em relação ao meu preço-alvo.
+
+Critério de aceite (dado / quando / então): Dado um produto com coletas gravadas no Supabase, quando o usuário seleciona o produto na lista, então o app exibe o gráfico temporal em Swift Charts com os pontos de preço e a linha de referência do preço-alvo; sem coletas ainda, exibe estado vazio explicando que aguarda a próxima coleta.
+
+Aceite: tela de detalhe com Swift Charts implementada conforme protótipo aprovado em `design/telas.md`, com testes da ViewModel e UI test verdes no CI e validação manual em iPhone físico e Mac.
+
+## chore(mvp): validar 5 produtos reais por 3 dias no aparelho físico
+id: validacao-mvp
+labels: mvp
+pai: mvp
+depende: us-01, us-02, us-03
+
+Cadastrar pelo menos 5 produtos reais (incluindo cadeira ergonômica e estação de energia nas lojas da onda 1: Kabum e Mercado Livre), acompanhar as coletas por 3 dias seguidos no iPhone físico e no Mac e confirmar a chegada de alerta real via ntfy quando o preço cruzar o alvo.
+
+Aceite: 5 produtos reais com 3 dias de histórico visível no gráfico no iPhone físico e alerta real recebido via ntfy (Definição de Pronto do brief).
+
+---
+
+<!-- usa ### para não virar issue no criar-issues.sh -->
+### Questões em aberto
+- Sincronizar as histórias US-01 a US-03 na tabela de User Stories de `docs/PRD.md`, que hoje está com o marcador de exemplo.
+- Editar preço-alvo ou remover/pausar um produto cadastrado entra no MVP ou fica para depois?
+- Exibir no app um indicador quando a última coleta de um produto falhou entra no MVP ou o alerta via ntfy do coletor já basta?
