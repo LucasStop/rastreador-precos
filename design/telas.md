@@ -4,8 +4,10 @@ Fluxo e regras em [README.md](README.md). Tela só vai para desenvolvimento com 
 
 | ID | Tela / fluxo | História (PRD) | Estados prototipados | Protótipo | Status | Aprovada em | Notas |
 |---|---|---|---|---|---|---|---|
-| T01 | <PREENCHER: ex.: Login> | US-01 | padrão, erro, carregando | <link ou prototypes/t01-login.html> | rascunho | | |
-| T02 | | | | | rascunho | | |
+| T01 | Entrar (conta única Supabase) | — | padrão | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada | 2026-12-01 | |
+| T02 | Lista de produtos | US-02 | padrão, vazio | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada | 2026-12-01 | |
+| T03 | Adicionar produto (sheet; reaproveitado no Editar) | US-01, US-04 | padrão, erro de URL | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada | 2026-12-01 | |
+| T04 | Detalhe do produto com gráfico | US-03, US-04 | padrão | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada | 2026-12-01 | |
 
 Estados: padrão, vazio, carregando, erro (marcar os que se aplicam e foram prototipados).
 Status: rascunho, em revisão, aprovada, implementada.
@@ -14,4 +16,7 @@ Status: rascunho, em revisão, aprovada, implementada.
 
 | Fluxo | Telas | Protótipo navegável | Status |
 |---|---|---|---|
-| <PREENCHER: ex.: Cadastro e primeiro acesso> | T01, T02 | | rascunho |
+| Primeiro acesso e cadastro de produto | T01, T02, T03 | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada |
+| Acompanhar e editar produto | T02, T04, T03 | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada |
+
+Notas: Remover produto usa `confirmationDialog` nativo. Selo "abaixo do alvo" sempre com seta e texto, nunca só cor.
