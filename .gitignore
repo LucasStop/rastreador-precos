@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+Config/Secrets.xcconfig
 
 # Lockfiles: versionar nenhum (regra global)
 yarn.lock
@@ -29,6 +30,8 @@ CLAUDE.local.md
 
 # Swift / Xcode
 .build/
+.swiftpm/
+*.xcodeproj/
 build.noindex/
 DerivedData/
 *.xcuserstate
