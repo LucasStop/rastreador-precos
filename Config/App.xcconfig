@@ -1,0 +1,2 @@
+// Local secrets are loaded optionally so CI and fresh clones build without secrets committed.
+#include? "Secrets.xcconfig"
