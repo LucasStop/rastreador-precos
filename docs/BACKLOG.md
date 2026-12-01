@@ -62,7 +62,7 @@ labels: fundacao, design
 pai: fundacao
 depende: design
 
-Um protótipo por tela do inventário em `design/telas.md` (lista de produtos com último preço, cadastro de URL e preço-alvo, detalhe com gráfico de histórico), cobrindo estados padrão, vazio, carregando e erro para iPhone e Mac, usando os tokens do `DESIGN.md`. Tela só vira issue de implementação depois de aprovada.
+Um protótipo por tela do inventário em `design/telas.md` (lista de produtos com último preço, cadastro de URL e preço-alvo, edição de preço-alvo e remoção, detalhe com gráfico de histórico), cobrindo estados padrão, vazio, carregando e erro para iPhone e Mac, usando os tokens do `DESIGN.md`. Tela só vira issue de implementação depois de aprovada.
 
 Aceite: toda tela do MVP com protótipo e data de aprovação em `design/telas.md`.
 
@@ -72,9 +72,9 @@ labels: fundacao
 pai: fundacao
 depende: ci, testing, architecture
 
-Criar `project.yml` (XcodeGen) com targets iOS 17+ e macOS 14+, targets de testes unitários e de UI, configuração do SwiftLint e carregamento de segredos fora do git (`.xcconfig.example` / Keychain).
+Criar `project.yml` (XcodeGen) em Swift 6 com targets/schemes `RastreadorPrecos` (iOS 17+ e macOS 14+), `RastreadorPrecosTests` e `RastreadorPrecosUITests`, dependência do SDK oficial `supabase-swift` (sem SwiftData), configuração do SwiftLint e carregamento de segredos fora do git (`.xcconfig.example` / Keychain).
 
-Aceite: `xcodegen generate`, `swiftlint --strict` e `xcodebuild test` passam no CI sem segredos commitados.
+Aceite: `xcodegen generate`, `swiftlint --strict` e `xcodebuild test -scheme RastreadorPrecos` passam no CI sem segredos commitados.
 
 ## feat(data): cliente Supabase e modelos validados pelo contrato
 id: supabase-client
@@ -82,9 +82,9 @@ labels: fundacao
 pai: fundacao
 depende: scaffold
 
-Implementar o cliente de leitura e escrita do Supabase atrás de protocolo (para troca por fake nos testes), seguindo o contrato definido em `../rastreador-coletor/docs/DATA.md` e `../rastreador-coletor/docs/API.md`. Incluir validação de DTOs nas bordas e testes de contrato com fixtures JSON.
+Implementar o cliente de leitura e escrita direta no Supabase (sem SwiftData no MVP) usando o SDK oficial `supabase-swift` atrás de protocolo (para troca por fake nos testes), com Supabase Auth numa conta única (Lucas) e RLS por usuário, seguindo o contrato em `../rastreador-coletor/docs/DATA.md` e `../rastreador-coletor/docs/API.md` (incluindo a view `products_with_last_price`). Incluir validação de DTOs nas bordas e testes de contrato com fixtures JSON.
 
-Aceite: cliente lista produtos com último preço, busca histórico por produto e cadastra novo produto contra stubs/fixtures; todos os testes de contrato passam no CI sem acessar o Supabase real.
+Aceite: cliente lista produtos via `products_with_last_price`, busca histórico por produto, cadastra produto, edita preço-alvo e remove produto contra stubs/fixtures; todos os testes de contrato passam no CI sem acessar o Supabase real.
 
 ## US-01: Cadastrar produto com URL e preço-alvo
 id: us-01
@@ -94,7 +94,7 @@ depende: telas, supabase-client
 
 Como usuário, quero cadastrar um produto informando a URL e o preço-alvo, para que o coletor passe a acompanhar o preço e me avise quando cair abaixo do alvo.
 
-Critério de aceite (dado / quando / então): Dado uma URL válida e um preço-alvo positivo, quando o usuário envia o formulário de cadastro, então o produto é gravado no Supabase e passa a aparecer na lista; dado URL ou preço inválido, então o app exibe erro acionável sem enviar a requisição.
+Critério de aceite (dado / quando / então): Dado uma URL válida da Kabum e um preço-alvo positivo, quando o usuário envia o formulário de cadastro, então o produto é gravado no Supabase e passa a aparecer na lista; dado URL inválida, de loja fora da onda 1 ou preço não positivo, então o app exibe erro acionável sem enviar a requisição.
 
 Aceite: tela implementada conforme protótipo aprovado em `design/telas.md`, testes unitários da ViewModel + UI test verdes no CI e fluxo validado manualmente em iPhone físico e Mac.
 
@@ -106,7 +106,7 @@ depende: telas, supabase-client
 
 Como usuário, quero ver a lista de produtos cadastrados com o último preço coletado e o preço-alvo, para acompanhar rapidamente quais itens atingiram o valor desejado.
 
-Critério de aceite (dado / quando / então): Dado produtos cadastrados no Supabase, quando o usuário abre a tela principal, então vê cada produto com último preço, preço-alvo e indicação clara quando o preço está abaixo do alvo; sem produtos exibe estado vazio com atalho para cadastrar; em falha de rede exibe estado de erro com opção de tentar novamente.
+Critério de aceite (dado / quando / então): Dado produtos cadastrados no Supabase, quando o usuário abre a tela principal, então vê cada produto com último preço (via view `products_with_last_price`), preço-alvo e indicação clara quando o preço está abaixo do alvo; sem produtos exibe estado vazio com atalho para cadastrar; em falha de rede exibe estado de erro com opção de tentar novamente.
 
 Aceite: tela implementada conforme protótipo aprovado em `design/telas.md`, cobrindo estados padrão, vazio, carregando e erro, com testes automatizados verdes no CI e validação manual em iPhone físico e Mac.
 
@@ -122,20 +122,24 @@ Critério de aceite (dado / quando / então): Dado um produto com coletas gravad
 
 Aceite: tela de detalhe com Swift Charts implementada conforme protótipo aprovado em `design/telas.md`, com testes da ViewModel e UI test verdes no CI e validação manual em iPhone físico e Mac.
 
+## US-04: Editar preço-alvo e remover produto cadastrado
+id: us-04
+labels: feature
+pai: mvp
+depende: us-02
+
+Como usuário, quero editar o preço-alvo e remover um produto cadastrado, para ajustar minhas metas e parar de acompanhar itens que não me interessam mais.
+
+Critério de aceite (dado / quando / então): Dado um produto cadastrado, quando o usuário altera o preço-alvo para um valor positivo e confirma, então o novo preço-alvo é gravado no Supabase e atualizado na lista e no detalhe; quando o usuário confirma a remoção do produto, então o registro é excluído no Supabase e sai da lista.
+
+Aceite: fluxos de edição e remoção implementados conforme protótipo aprovado em `design/telas.md`, com testes da ViewModel e UI test verdes no CI e validação manual em iPhone físico e Mac.
+
 ## chore(mvp): validar 5 produtos reais por 3 dias no aparelho físico
 id: validacao-mvp
 labels: mvp
 pai: mvp
-depende: us-01, us-02, us-03
+depende: us-01, us-02, us-03, us-04
 
-Cadastrar pelo menos 5 produtos reais (incluindo cadeira ergonômica e estação de energia nas lojas da onda 1: Kabum e Mercado Livre), acompanhar as coletas por 3 dias seguidos no iPhone físico e no Mac e confirmar a chegada de alerta real via ntfy quando o preço cruzar o alvo.
+Cadastrar pelo menos 5 produtos reais na Kabum (incluindo cadeira ergonômica e estação de energia; Mercado Livre adiado para depois da onda 1), instalar no iPhone físico via Xcode, acompanhar as coletas por 3 dias seguidos no iPhone e no Mac e confirmar a chegada de alerta real via ntfy quando o preço cruzar o alvo.
 
 Aceite: 5 produtos reais com 3 dias de histórico visível no gráfico no iPhone físico e alerta real recebido via ntfy (Definição de Pronto do brief).
-
----
-
-<!-- usa ### para não virar issue no criar-issues.sh -->
-### Questões em aberto
-- Sincronizar as histórias US-01 a US-03 na tabela de User Stories de `docs/PRD.md`, que hoje está com o marcador de exemplo.
-- Editar preço-alvo ou remover/pausar um produto cadastrado entra no MVP ou fica para depois?
-- Exibir no app um indicador quando a última coleta de um produto falhou entra no MVP ou o alerta via ntfy do coletor já basta?
