@@ -14,6 +14,8 @@ Aqui vivem os artefatos de design de Rastreador de Preços. O sistema de design 
 
 ## Regra
 
+IDV primeiro: a linha B00 de `telas.md` (logo ou ícone, paleta, tipografia, regras de uso em `DESIGN.md` §1 e arquivos em `brand/`) precisa estar `aprovada` antes de prototipar a primeira tela.
+
 Tela sem status `aprovada` em `telas.md` não é implementada. Isso vale para tela nova e para mudança visual relevante em tela existente.
 
 ## Passo a passo
