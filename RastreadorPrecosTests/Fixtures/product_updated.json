@@ -1,0 +1,13 @@
+{
+  "id": "11111111-1111-1111-1111-111111111111",
+  "user_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+  "url": "https://www.kabum.com.br/produto/123456/cadeira-ergonomica",
+  "store": "kabum",
+  "target_price_cents": 165000,
+  "title": "Cadeira Ergonomica Pro",
+  "active": true,
+  "last_alerted_at": "2026-12-01T09:00:05Z",
+  "last_alerted_price_cents": 179900,
+  "created_at": "2026-11-28T10:00:00Z",
+  "updated_at": "2026-12-01T14:00:00Z"
+}

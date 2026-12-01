@@ -1,0 +1,6 @@
+{
+  "code": "23505",
+  "details": "Key (url)=(https://www.kabum.com.br/produto/654321/estacao-de-energia) already exists.",
+  "hint": null,
+  "message": "duplicate key value violates unique constraint \"products_url_key\""
+}
