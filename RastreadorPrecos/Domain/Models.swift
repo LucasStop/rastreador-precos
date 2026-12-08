@@ -40,7 +40,7 @@ struct Product: Identifiable, Equatable, Sendable {
     let updatedAt: Date
 }
 
-struct ProductWithLastPrice: Identifiable, Equatable, Sendable {
+struct ProductWithLastPrice: Identifiable, Hashable, Sendable {
     let id: UUID
     let userID: UUID
     let url: URL

@@ -103,6 +103,14 @@ Todo componente documenta: anatomia, variantes, tamanhos, estados e comportament
 
 Por componente, registrar em `design/components.md` (ou Storybook) a anatomia e a regra de uso; o que não tiver variante documentada não existe.
 
+### 4.1 Componentes do app (implementados)
+
+| Componente | Estados | Código |
+|---|---|---|
+| Selo "abaixo do alvo" (seta e texto; verde escurecido no tema claro por contraste) | claro, escuro | `Views/BelowTargetBadge.swift` |
+| Linha de produto | abaixo do alvo, acima do alvo, sem coleta, indisponível | `Views/ProductRow.swift` |
+| Gráfico de preço (degraus, linha de alvo tracejada) | vários pontos, um ponto | `Views/PriceChart.swift` |
+
 ## 5. Padrões de interface
 - Formulários: rótulo sempre visível, validação ao sair do campo, mensagem de erro ao lado do campo e acionável, foco vai para o primeiro erro.
 - Feedback: <PREENCHER: quando usar toast, banner, inline, modal>. Ação destrutiva pede confirmação ou desfazer.
