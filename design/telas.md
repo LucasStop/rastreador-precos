@@ -20,6 +20,6 @@ Status: rascunho, em revisão, aprovada, implementada.
 | Primeiro acesso e cadastro de produto | T01, T02, T03 | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada |
 | Acompanhar e editar produto | T02, T04, T03 | [Figma](https://www.figma.com/design/drNfD03XbfsHaAbIomRH1y) | aprovada |
 
-Desvio do protótipo (2026-12-08): os textos de alerta dizem "notificação" e "chegar ao alvo", porque o coletor avisa por ntfy quando o preço é menor ou igual ao alvo; o protótipo dizia "e-mail" e "abaixo". T01 a T04 seguem os componentes nativos, sem cópia pixel a pixel.
+Desvio do protótipo (2026-12-08): os textos de alerta dizem "notificação" e "chegar ao alvo", porque o coletor avisa por ntfy quando o preço é menor ou igual ao alvo; o protótipo dizia "e-mail" e "abaixo". O texto também não cita o horário "09:00", e o selo "abaixo do alvo" aparece com preço igual ao alvo. Desvios aprovados em 2026-12-08. T01 a T04 seguem os componentes nativos, sem cópia pixel a pixel.
 
 Notas: Remover produto usa `confirmationDialog` nativo. Selo "abaixo do alvo" sempre com seta e texto, nunca só cor.
