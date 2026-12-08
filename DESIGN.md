@@ -10,13 +10,10 @@ Status do design system: aprovado em 2026-12-01
 Sem UI própria (CLI, API, biblioteca): manter só as seções que existirem (saída de terminal, mensagens, docs, e-mails) e marcar as demais como "N/A".
 
 ## 1. Brand
-- Produto: <PREENCHER: o que é, em 1 linha>
-- Público: <PREENCHER: quem usa e em que contexto (desktop, celular, uso diário ou ocasional)>
-- Personalidade: <PREENCHER: 3-5 adjetivos>
-- Conceito visual: <PREENCHER: a ideia central que ancora ícone, cor e forma>
-- Referências que gosto: <PREENCHER: produtos/sites cujo visual serve de norte, com o que pegar de cada um>
-- Anti-referências: <PREENCHER: o que evitar>
-- Logo / ícone: <PREENCHER: arquivos em design/brand/ e regras de uso: área livre, tamanho mínimo, fundos permitidos>
+- Produto: acompanha preços de produtos e mostra o histórico, com alerta quando o preço chega ao alvo.
+- Público: uso pessoal, no iPhone (e no Mac), consulta ocasional.
+- Visual: nativo Apple, sem cor de marca nas telas (decisão de 2026-12-01).
+- Logo / ícone: etiqueta de preço com seta para baixo, branca sobre `#007AFF` (aprovado em 2026-12-08). Mestre em [design/brand/rastreador-icon.svg](design/brand/rastreador-icon.svg); catálogo em `RastreadorPrecos/Assets.xcassets/AppIcon.appiconset`. O ícone iOS é quadrado e sem alfa (o sistema aplica a máscara); o de macOS já vem arredondado, com margem transparente.
 
 ## 2. Princípios de design
 - <PREENCHER: 3-5 princípios que desempatam decisões, ex.: "denso e rápido antes de bonito", "nunca esconder erro">
