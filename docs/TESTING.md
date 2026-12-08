@@ -66,3 +66,7 @@ xcodebuild test -scheme RastreadorPrecosUITests -destination 'platform=macOS'   
 - [ ] Tela nova ou alterada tem protótipo aprovado e teste (E2E/visual/a11y) conforme a tabela da seção 2
 - [ ] Alteração iOS validada manualmente em dispositivo físico antes de fechar a tarefa
 - [ ] Este arquivo atualizado se a estratégia mudou
+
+## Testes de UI
+
+`xcodebuild test -scheme RastreadorPrecosUITests -destination 'platform=iOS Simulator,name=iPhone 17'` cobre entrar, listar, cadastrar (com erro de link), detalhar e remover com dados falsos (`-uiTestFakes`, só em Debug), anexando um print por passo. A auditoria de acessibilidade verifica área de toque, descrição e traits; contraste e Dynamic Type ficam para a revisão manual, porque as telas usam cores e fontes semânticas do sistema. Os testes de UI rodam só localmente; o CI roda lint e testes de unidade/contrato no macOS.
